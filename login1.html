@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperación Nivel 1 - Enlace Cifrado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #64748b; /* Color representativo del Nivel 1 */
+            --bg-body: #f1f5f9; 
+            --text-main: #0f172a; 
+        }
+        
+        body { font-family: 'Inter', sans-serif; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; background-color: var(--bg-body); }
+        
+        .login-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 400px; text-align: center; position: relative; overflow: hidden; }
+        
+        .form-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        
+        .helper-link { 
+            display: block; 
+            margin-top: 8px; 
+            font-size: 0.8rem; 
+            color: var(--primary); 
+            text-decoration: none; 
+            text-align: right; 
+            font-weight: 600;
+        }
+        .helper-link:hover { text-decoration: underline; }
+
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-bottom: 15px; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #475569; }
+
+        /* Contenedor de Carga/Procesamiento */
+        #loading-container {
+            display: none; 
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            border-radius: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-text { font-weight: 600; color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+    <div class="login-card" id="card">
+        
+        <div id="loading-container">
+            <div class="spinner"></div>
+            <p class="status-text" id="status-msg">Generando clave de cifrado...</p>
+        </div>
+
+        <div id="login-content">
+            <h1 style="color: var(--primary);">Nivel 1</h1>
+            <p>Recuperación por Enlace Cifrado</p>
+            
+            <div class="form-group">
+                <label>Correo Institucional</label>
+                <input type="email" id="email-input" placeholder="usuario@empresa.com">
+                <a href="Recuperacion1.html" class="helper-link">pasos de recuperación:</a>
+            </div>
+
+            <button class="btn btn-primary" onclick="sendEncryptedLink()">
+                Enviar Enlace de Recuperación
+            </button>
+            
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 10px;">
+                Se enviará un token de acceso único a su bandeja de entrada.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const loadingContainer = document.getElementById('loading-container');
+        const statusMsg = document.getElementById('status-msg');
+
+        function sendEncryptedLink() {
+            const email = document.getElementById('email-input').value;
+
+            if (!email) {
+                alert("Por favor, ingrese su correo institucional.");
+                return;
+            }
+
+            // 1. Mostrar pantalla de carga
+            loadingContainer.style.display = 'flex';
+
+            // 2. Simular pasos de cifrado
+            setTimeout(() => {
+                statusMsg.innerText = "Validando servidor de correo...";
+                
+                setTimeout(() => {
+                    statusMsg.innerText = "Enviando paquete cifrado...";
+                    
+                    setTimeout(() => {
+                        // Ocultar carga y mostrar alerta
+                        loadingContainer.style.display = 'none';
+                        alert("Usuario desbloqueado con éxito: Se ha enviado el enlace cifrado a " + email);
+                        
+                        // Redirigir a la página principal
+                        window.location.href = "layout.html"; 
+                    }, 1500);
+                }, 1500);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

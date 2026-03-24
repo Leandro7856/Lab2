@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - Biometría Activa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg-body: #f1f5f9; --text-main: #0f172a; }
+        body { font-family: 'Inter', sans-serif; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; background-color: var(--bg-body); }
+        
+        .login-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 400px; text-align: center; position: relative; }
+        .form-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        
+        .biometric-link { 
+            display: block; 
+            margin-top: 8px; 
+            font-size: 0.8rem; 
+            color: var(--primary); 
+            text-decoration: none; 
+            text-align: right; 
+            font-weight: 600;
+        }
+        .biometric-link:hover { text-decoration: underline; }
+
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-bottom: 15px; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-biometric { background: #fff; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+        #camera-container {
+            display: none; 
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            border-radius: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        video {
+            width: 80%;
+            border-radius: 50%; 
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .flash-effect {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            opacity: 0;
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card" id="card">
+        <div id="flash" class="flash-effect"></div>
+
+        <div id="camera-container">
+            <h3>Escaneo Facial</h3>
+            <p>Posiciona tu rostro en el círculo</p>
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display:none;"></canvas>
+            <p id="status-text">Iniciando sensor...</p>
+        </div>
+
+        <div id="login-content">
+            <h1>Bienvenido</h1>
+            <p>Ingresa al Sistema Central</p>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" placeholder="nombre@empresa.com">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" placeholder="••••••••">
+                <a href="Recuperacion.html" class="biometric-link">pasos biometricos:</a>
+            </div>
+            <button class="btn btn-primary">Iniciar Sesión</button>
+            
+            <button class="btn btn-biometric" onclick="startBiometrics()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-4.007-4.607A9.012 9.012 0 0 0 2.25 12c0-4.97 4.03-9 9-9s9 4.03 9 9c0 2.126-.737 4.08-1.973 5.613m-9.359-3.484c0-1.508 1.223-2.731 2.731-2.731 1.508 0 2.731 1.223 2.731 2.731"></path></svg>
+                Autenticación Biométrica
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const cameraContainer = document.getElementById('camera-container');
+        const statusText = document.getElementById('status-text');
+        const flash = document.getElementById('flash');
+
+        async function startBiometrics() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                cameraContainer.style.display = 'flex';
+                statusText.innerText = "Buscando rostro...";
+
+                setTimeout(() => {
+                    takePhoto();
+                }, 3000);
+
+            } catch (err) {
+                alert("Error: No se pudo acceder a la cámara. Asegúrate de dar permisos.");
+                console.error(err);
+            }
+        }
+
+        function takePhoto() {
+            statusText.innerText = "¡Rostro detectado! Procesando...";
+            flash.style.animation = "flash 0.5s ease-out";
+
+            const stream = video.srcObject;
+            const tracks = stream.getTracks();
+            
+            setTimeout(() => {
+                // Detenemos la cámara
+                tracks.forEach(track => track.stop());
+                
+                // MOSTRAR ALERTA DE ÉXITO
+                alert("Usuario desbloqueado con éxito:");
+                
+                // Redirigir después de cerrar la alerta
+                window.location.href = "layout.html"; 
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

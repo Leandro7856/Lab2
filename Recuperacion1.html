@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Recuperación - Nivel 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #64748b; /* Cambiado a un tono gris azulado para diferenciar el Nivel 1 */
+            --bg-body: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 { 
+            color: var(--text-main); 
+            font-size: 1.8rem; 
+            margin-top: 0;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .step-card {
+            border-left: 4px solid var(--primary);
+            background: #f1f5f9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .step-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .step-card p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-info {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guía de Recuperación: Enlace Cifrado</h1>
+        
+        <p>Si los métodos biométricos fallaron, utiliza este procedimiento de Nivel 1 para recibir un enlace de acceso seguro en tu correo electrónico institucional.</p>
+
+        <div class="step-card">
+            <h3>Paso 1: Solicitud del token de seguridad</h3>
+            <p>Accede a la plataforma y selecciona la opción "Enviar enlace de recuperación". El sistema generará automáticamente una clave de cifrado única vinculada a tu perfil.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Paso 2: Verificación de la bandeja de entrada</h3>
+            <p>Ingresa a tu cuenta de correo electrónico alternativo. Busca un mensaje proveniente del "Sistema Central de IT" con el asunto: <b>Validación de Identidad - Nivel 1</b>.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Paso 3: Uso del enlace cifrado</h3>
+            <p>Haz clic en el botón o vínculo contenido en el correo. Este enlace utiliza un protocolo de seguridad que caduca tras 15 minutos de haber sido solicitado por protección de datos.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Paso 4: Finalización del proceso</h3>
+            <p>Una vez que el navegador valide el certificado del enlace, tu cuenta se desbloqueará de forma remota. Podrás volver a intentar el inicio de sesión con tus credenciales estándar.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>Nota de seguridad</h3>
+            <p>Nunca compartas este enlace con terceros. El soporte técnico de la institución jamás te pedirá este código por teléfono o mensajería instantánea.</p>
+        </div>
+
+        <div class="footer-info">
+            Sistema de Autogestión IT - Soporte de Nivel 1
+        </div>
+    </div>
+
+</body>
+</html>
